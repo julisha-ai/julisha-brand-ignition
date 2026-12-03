@@ -1,73 +1,57 @@
-# Welcome to your Lovable project
+# Julisha Solutions — Enterprise Web & BrandWise Platform
 
-## Project info
+Official web platform for **Julisha Solutions** ([julishasolutions.com](https://julishasolutions.com/)) and the **BrandWise™** diagnostic and scoping suite.
 
-**URL**: https://lovable.dev/projects/614594e7-853a-4eb6-9d9a-e531f05be4ba
+- **Production Domain**: `https://julishasolutions.com/`
+- **AI Governance Ladder**: `https://governance.julishasolutions.com/`
+- **Official Contacts**: General `info@julishasolutions.com` | Partnerships `marketing@julishasolutions.com` | Privacy & Legal `julishasolutions@gmail.com`
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Architecture & Tech Stack
 
-**Use Lovable**
+- **Frontend**: Vite 5.4, React 18, TypeScript 5.5, Tailwind CSS 3.4, shadcn/ui (Radix UI), React Router v7
+- **Backend & Persistence**: Supabase (`supabase/functions/`, `supabase/migrations/`), Netlify Functions (`netlify/functions/`)
+- **Google Workspace Integration**: Hardened Google Apps Script intake receiver (`scripts/google-apps-script/brandwise_digital_home_sheets.gs`)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/614594e7-853a-4eb6-9d9a-e531f05be4ba) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## Key Application Routes
 
-**Use your preferred IDE**
+| Route | Module | Purpose |
+| :--- | :--- | :--- |
+| `/` | Homepage | Executive AI transformation overview, hero video, generalized enterprise portal highlights |
+| `/portfolio` | Portfolio & Case Studies | 16 categorized live production deployments across 6 industries & 9 flagship architectures |
+| `/pricing` | Hybrid Pricing | Transparent 3-Track USD & KES investment tiers |
+| `/service-recommendations` | **BrandWise Scope Estimator** | 60-second USD/KES investment calculator & 90-day AI implementation roadmap |
+| `/brandwise/digital-home-snapshot` | **BrandWise Digital Home Snapshot** | 7-Pillar / 22-check website UX, CRO, CWV & 2026 AI Search (GEO) audit request portal (alias: `/digital-home-audit`) |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+---
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Local Development & Verification
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install dependencies
+npm install
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start Vite dev server (http://localhost:8080)
 npm run dev
+
+# Type-check & production build
+npx tsc --noEmit
+npm run build
+
+# Syntax check Netlify proxy function
+node --check netlify/functions/digital-home-audit.mjs
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Environment Setup
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/614594e7-853a-4eb6-9d9a-e531f05be4ba) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+1. Copy `.env.example` to `.env` for local Vite development (`.env` is gitignored).
+2. To connect **BrandWise Digital Home Snapshot** requests to Google Sheets and Supabase:
+   - Follow [`docs/BRANDWISE_DIGITAL_HOME_SHEETS_SETUP.md`](./docs/BRANDWISE_DIGITAL_HOME_SHEETS_SETUP.md).
+   - Deploy `scripts/google-apps-script/brandwise_digital_home_sheets.gs` as an Apps Script Web App.
+   - Set `APPS_SCRIPT_AUDIT_URL`, `BRANDWISE_SHEETS_SECRET`, `SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` in Netlify Environment Variables (and Supabase Edge Function secrets).
+   - Apply `supabase/migrations/20261202000000_create_digital_home_audit_requests.sql` to your Supabase database.

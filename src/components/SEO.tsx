@@ -14,14 +14,14 @@ const SEO = ({
   title = "Julisha Solutions - AI Innovation & Brand Management",
   description = "Unifying AI innovation with strategic brand management for seamless digital presence. Transform your business with our Smart Agents, Conversational AI, and comprehensive digital solutions.",
   keywords = "AI solutions, Smart Agents, Conversational AI, Brand Management, Web Development, AI Consulting, Digital Marketing, Business Automation",
-  image = "/lovable-uploads/8879aed8-bd16-443b-9953-a535627f1ff3.png",
-  url = "https://julisha.com",
+  image = "https://res.cloudinary.com/dx6zxdlts/image/upload/v1749648708/julisha-solutions-logo-2_syjxlj.png",
+  url = "https://julishasolutions.com/",
   type = "website",
   structuredData
 }: SEOProps) => {
   const fullTitle = title.includes("Julisha") ? title : `${title} | Julisha Solutions`;
-  const fullUrl = url.startsWith("http") ? url : `https://julisha.com${url}`;
-  const fullImage = image.startsWith("http") ? image : `https://julisha.com${image}`;
+  const fullUrl = url.startsWith("http") ? url : `https://julishasolutions.com${url}`;
+  const fullImage = image.startsWith("http") ? image : `https://julishasolutions.com${image}`;
 
   return (
     <Helmet>

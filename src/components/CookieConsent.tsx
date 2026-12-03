@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
-import { Shield } from 'lucide-react';
+import { IconGovernanceShield } from '@/components/icons/JulishaIcons';
 
 const CONSENT_KEY = 'julisha_consent_acknowledged';
 
@@ -25,16 +25,19 @@ export default function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-black/95 border-t border-[#FFD700]/30 backdrop-blur-sm">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-start gap-3 flex-1">
-            <Shield className="w-5 h-5 text-[#FFD700] flex-shrink-0 mt-0.5" />
-            <p className="text-sm text-gray-300">
-              This platform employs analytics to deliver an optimized executive experience. 
-              Continued engagement signifies acceptance of our{' '}
+    <div
+      role="region"
+      aria-label="Cookie and Analytics Notice"
+      className="fixed bottom-4 left-4 right-20 md:right-auto md:max-w-lg z-[60] rounded-xl bg-black/95 border border-[#FFD700]/40 shadow-2xl backdrop-blur-sm"
+    >
+      <div className="px-4 py-3.5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-2.5 flex-1">
+            <IconGovernanceShield className="w-4 h-4 text-[#FFD700] flex-shrink-0 mt-0.5" />
+            <p className="text-xs text-gray-200 leading-relaxed">
+              This platform uses analytics to optimize your executive experience. Continued use signifies acceptance of our{' '}
               <Link to="/terms" className="text-[#FFD700] hover:text-[#FFE44D] underline">
-                Terms of Service
+                Terms
               </Link>{' '}
               and{' '}
               <Link to="/privacy" className="text-[#FFD700] hover:text-[#FFE44D] underline">
@@ -44,7 +47,8 @@ export default function CookieConsent() {
           </div>
           <Button
             onClick={handleAcknowledge}
-            className="bg-[#FFD700] hover:bg-[#FFE44D] text-black font-medium whitespace-nowrap"
+            size="sm"
+            className="bg-[#FFD700] hover:bg-[#FFE44D] text-black font-semibold whitespace-nowrap min-h-[40px] px-4 self-end sm:self-center"
           >
             Acknowledge
           </Button>

@@ -1,7 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Lightbulb, Target, Shield, Zap, Users, TrendingUp } from "lucide-react";
+import { Users } from "lucide-react";
+import {
+  IconArchitectureCompass,
+  IconBrandCrest,
+  IconGovernanceShield,
+  IconAutonomousNodes,
+  IconDealPipeline,
+  IconPlatformCore,
+} from "@/components/icons/JulishaIcons";
 
 const About = () => {
   return (
@@ -21,13 +29,13 @@ const About = () => {
         </div>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-5xl mx-auto text-center">
-            <div className="inline-block p-3 bg-primary-foreground/10 rounded-2xl mb-6">
-              <Lightbulb className="w-8 h-8 text-primary-foreground" />
+            <div className="inline-block p-3.5 glass-card-dark rounded-2xl mb-6">
+              <IconArchitectureCompass className="w-8 h-8 text-[#FFD700]" />
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight text-white">
               About <span className="text-[#FFD700]">Julisha</span> Solutions
             </h1>
-            <p className="text-xl md:text-3xl text-primary-foreground/90 max-w-4xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-3xl text-gray-100 max-w-4xl mx-auto leading-relaxed">
               Empowering Your Vision with Intelligent Solutions
             </p>
           </div>
@@ -40,11 +48,11 @@ const About = () => {
           <div className="max-w-6xl mx-auto space-y-20">
             
             {/* Introduction */}
-            <Card className="bg-background/80 backdrop-blur-sm border-2 shadow-2xl">
+            <Card className="glass-card-light border-2">
               <CardContent className="p-8 md:p-12">
                 <div className="text-center mb-8">
-                  <div className="inline-block p-4 bg-primary/10 rounded-full mb-4">
-                    <Target className="w-8 h-8 text-primary" />
+                  <div className="inline-block p-4 bg-slate-900 rounded-2xl mb-4">
+                    <IconBrandCrest className="w-8 h-8 text-[#FFD700]" />
                   </div>
                   <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Our Mission</h2>
                 </div>
@@ -57,17 +65,17 @@ const About = () => {
             {/* Our Genesis */}
             <div className="space-y-8">
               <div className="text-center">
-                <div className="inline-block p-4 bg-[#FFD700]/10 rounded-full mb-6">
-                  <Zap className="w-10 h-10 text-[#FFD700]" />
+                <div className="inline-block p-4 bg-slate-900 rounded-2xl mb-6">
+                  <IconAutonomousNodes className="w-10 h-10 text-[#FFD700]" />
                 </div>
                 <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
                   Our Genesis: The Spark of an Idea
                 </h2>
               </div>
-              <Card className="bg-gradient-to-br from-muted/30 to-muted/10 border-0 shadow-lg">
+              <Card className="glass-card-light">
                 <CardContent className="p-8 md:p-10">
                   <p className="text-lg text-muted-foreground leading-relaxed text-center">
-                    Julisha Solutions was born from a shared vision: to make cutting-edge AI technology accessible and to provide strategic brand guidance that fosters genuine connection. We saw a gap where businesses struggled to navigate the digital landscape and harness the full potential of their brand's narrative. We set out to be the spark—the <span className="text-[#FFD700] font-semibold">"Julisha" in Swahili means "to illuminate" or "to inform"</span>—that ignites growth and clarity for our clients. Our journey is one of continuous learning and adaptation, ensuring we are always at the forefront of innovation to keep your business ahead of the curve.
+                    Julisha Solutions was born from a shared vision: to make cutting-edge AI technology accessible and to provide strategic brand guidance that fosters genuine connection. We saw a gap where businesses struggled to navigate the digital landscape and harness the full potential of their brand's narrative. We set out to be the spark—the <span className="text-[#92400E] font-semibold">"Julisha" in Swahili means "to illuminate" or "to inform"</span>—that ignites growth and clarity for our clients. Our journey is one of continuous learning and adaptation, ensuring we are always at the forefront of innovation to keep your business ahead of the curve.
                   </p>
                 </CardContent>
               </Card>
@@ -85,11 +93,11 @@ const About = () => {
               </div>
               
               <div className="grid md:grid-cols-2 gap-8">
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                <Card className="glass-card-light">
                   <CardContent className="p-8">
                     <div className="mb-6">
-                      <div className="inline-block p-3 bg-primary/10 rounded-xl mb-4">
-                        <Zap className="w-8 h-8 text-primary" />
+                      <div className="inline-block p-3.5 bg-slate-900 rounded-xl mb-4">
+                        <IconAutonomousNodes className="w-8 h-8 text-[#FFD700]" />
                       </div>
                       <h3 className="text-2xl font-bold text-foreground">
                         Intelligent Technology, Simplified
@@ -101,11 +109,11 @@ const About = () => {
                   </CardContent>
                 </Card>
                 
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                <Card className="glass-card-light">
                   <CardContent className="p-8">
                     <div className="mb-6">
-                      <div className="inline-block p-3 bg-[#FFD700]/10 rounded-xl mb-4">
-                        <Users className="w-8 h-8 text-[#FFD700]" />
+                      <div className="inline-block p-3.5 bg-slate-900 rounded-xl mb-4">
+                        <IconBrandCrest className="w-8 h-8 text-[#FFD700]" />
                       </div>
                       <h3 className="text-2xl font-bold text-foreground">
                         Authentic Brand Building
@@ -131,11 +139,11 @@ const About = () => {
               </div>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-l-4 border-l-primary">
+                <Card className="glass-card-light border-t-4 border-t-[#FFD700]">
                   <CardContent className="p-6 text-center">
                     <div className="mb-4">
-                      <div className="inline-block p-3 bg-primary/10 rounded-full">
-                        <Users className="w-6 h-6 text-primary" />
+                      <div className="inline-block p-3 bg-slate-900 rounded-xl">
+                        <Users className="w-6 h-6 text-[#FFD700]" />
                       </div>
                     </div>
                     <h3 className="text-lg font-bold text-foreground mb-3">
@@ -147,11 +155,11 @@ const About = () => {
                   </CardContent>
                 </Card>
                 
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-l-4 border-l-[#FFD700]">
+                <Card className="glass-card-light border-t-4 border-t-[#FFD700]">
                   <CardContent className="p-6 text-center">
                     <div className="mb-4">
-                      <div className="inline-block p-3 bg-[#FFD700]/10 rounded-full">
-                        <Target className="w-6 h-6 text-[#FFD700]" />
+                      <div className="inline-block p-3 bg-slate-900 rounded-xl">
+                        <IconArchitectureCompass className="w-6 h-6 text-[#FFD700]" />
                       </div>
                     </div>
                     <h3 className="text-lg font-bold text-foreground mb-3">
@@ -163,15 +171,15 @@ const About = () => {
                   </CardContent>
                 </Card>
                 
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-l-4 border-l-primary">
+                <Card className="glass-card-light border-t-4 border-t-[#FFD700]">
                   <CardContent className="p-6 text-center">
                     <div className="mb-4">
-                      <div className="inline-block p-3 bg-primary/10 rounded-full">
-                        <Shield className="w-6 h-6 text-primary" />
+                      <div className="inline-block p-3 bg-slate-900 rounded-xl">
+                        <IconGovernanceShield className="w-6 h-6 text-[#FFD700]" />
                       </div>
                     </div>
                     <h3 className="text-lg font-bold text-foreground mb-3">
-                      Security & Trust
+                      Security &amp; Trust
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       We prioritize the security and privacy of your information with robust security measures to protect your data and customers' trust.
@@ -179,11 +187,11 @@ const About = () => {
                   </CardContent>
                 </Card>
                 
-                <Card className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-l-4 border-l-[#FFD700]">
+                <Card className="glass-card-light border-t-4 border-t-[#FFD700]">
                   <CardContent className="p-6 text-center">
                     <div className="mb-4">
-                      <div className="inline-block p-3 bg-[#FFD700]/10 rounded-full">
-                        <TrendingUp className="w-6 h-6 text-[#FFD700]" />
+                      <div className="inline-block p-3 bg-slate-900 rounded-xl">
+                        <IconDealPipeline className="w-6 h-6 text-[#FFD700]" />
                       </div>
                     </div>
                     <h3 className="text-lg font-bold text-foreground mb-3">
@@ -198,26 +206,36 @@ const About = () => {
             </div>
 
             {/* Call to Action */}
-            <Card className="bg-gradient-to-br from-primary/5 to-[#FFD700]/5 border-2 border-dashed border-primary/20">
+            <Card className="glass-card-light border-2 border-[#D97706]/40">
               <CardContent className="text-center py-16 px-8">
                 <div className="mb-8">
-                  <div className="inline-block p-4 bg-gradient-to-br from-primary/10 to-[#FFD700]/10 rounded-full mb-6">
-                    <Lightbulb className="w-12 h-12 text-primary" />
+                  <div className="inline-block p-4 bg-slate-900 rounded-2xl mb-6">
+                    <IconPlatformCore className="w-12 h-12 text-[#FFD700]" />
                   </div>
                   <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                    Let's Build the Future, <span className="text-[#FFD700]">Together.</span>
+                    Let's Build the Future, <span className="text-[#92400E]">Together.</span>
                   </h2>
-                  <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-                    We are excited by the endless possibilities that lie at the intersection of technology and creativity. Let us help you unlock the full potential of your brand and embark on a journey of innovation and growth.
+                  <p className="text-xl text-muted-foreground mb-10 max-w-3xl mx-auto leading-relaxed">
+                    Explore our 16 live production deployments across 6 industries or schedule a strategy session to unlock the full potential of your brand and operations.
                   </p>
                 </div>
-                <Button 
-                  asChild
-                  size="lg" 
-                  className="bg-[#FFD700] hover:bg-[#FFE44D] text-black text-xl px-12 py-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                >
-                  <Link to="/contact">Contact Us Today</Link>
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button 
+                    asChild
+                    size="lg" 
+                    className="btn-glass-gold text-lg px-10 py-6 min-h-[50px]"
+                  >
+                    <Link to="/contact">Book Strategy Call</Link>
+                  </Button>
+                  <Button 
+                    asChild
+                    variant="outline"
+                    size="lg" 
+                    className="border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-[#FFD700] text-lg px-10 py-6 rounded-xl min-h-[50px]"
+                  >
+                    <Link to="/portfolio">Explore 16 Live Case Studies</Link>
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>

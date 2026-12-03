@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import { Button } from "./ui/button";
-import { MessageSquare, X } from "lucide-react";
+import { X } from "lucide-react";
+import { IconDialogueMatrix } from "@/components/icons/JulishaIcons";
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,21 +12,26 @@ export function ChatWidget() {
         <Button
           onClick={() => setIsOpen(true)}
           size="icon"
-          className="h-12 w-12 rounded-full bg-[#FFD700] hover:bg-[#FFE44D] text-black shadow-lg"
+          className="h-13 w-13 rounded-2xl btn-glass-gold shadow-2xl"
           aria-label="Open Julisha Chat Assistant"
         >
-          <MessageSquare className="h-6 w-6" />
+          <IconDialogueMatrix className="h-6 w-6" />
         </Button>
       ) : (
-        <div className="bg-white rounded-lg shadow-xl w-[90vw] sm:w-[400px] h-[600px] max-h-[80vh]">
-          <div className="flex justify-end p-2 border-b">
+        <div className="glass-card-light overflow-hidden shadow-2xl w-[90vw] sm:w-[400px] h-[600px] max-h-[80vh] border-2 border-slate-900">
+          <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950 text-white border-b border-white/10">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#FFD700]">
+              <IconDialogueMatrix className="w-4 h-4" />
+              <span>Julisha AI Concierge</span>
+            </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(false)}
+              className="text-white hover:text-[#FFD700] hover:bg-white/10 h-8 w-8"
               aria-label="Close Chat Assistant"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </Button>
           </div>
           <iframe

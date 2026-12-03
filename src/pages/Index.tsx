@@ -1,6 +1,7 @@
 
 import HeroSection from "@/components/HeroSection";
 import ServicesGrid from "@/components/ServicesGrid";
+import PortfolioSection from "@/components/PortfolioSection";
 import CTASection from "@/components/CTASection";
 import SEO from "@/components/SEO";
 
@@ -9,15 +10,33 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Julisha Solutions",
-    "description": "Unifying AI innovation with strategic brand management for seamless digital presence",
-    "url": "https://julisha.com",
-    "logo": "https://julisha.com/lovable-uploads/8879aed8-bd16-443b-9953-a535627f1ff3.png",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-555-JULISHA",
-      "contactType": "customer service",
-      "availableLanguage": ["English"]
-    },
+    "description": "Enterprise AI Systems, Proprietary Platforms (JURE POS), and Strategic Brand Architecture for East African and Global Organizations",
+    "url": "https://julishasolutions.com/",
+    "logo": "https://res.cloudinary.com/dx6zxdlts/image/upload/v1749648708/julisha-solutions-logo-2_syjxlj.png",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+254-797-886-393",
+        "email": "info@julishasolutions.com",
+        "contactType": "customer service",
+        "hoursAvailable": "Mo-Fr 08:00-17:00",
+        "availableLanguage": ["English", "Swahili"]
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+254-797-886-393",
+        "email": "marketing@julishasolutions.com",
+        "contactType": "sales",
+        "hoursAvailable": "Mo-Fr 08:00-17:00",
+        "availableLanguage": ["English", "Swahili"]
+      },
+      {
+        "@type": "ContactPoint",
+        "email": "julishasolutions@gmail.com",
+        "contactType": "legal",
+        "availableLanguage": ["English"]
+      }
+    ],
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61560274963428",
       "https://www.instagram.com/julisha.ai/",
@@ -28,37 +47,43 @@ const Index = () => {
     "foundingDate": "2023",
     "address": {
       "@type": "PostalAddress",
-      "addressCountry": "US"
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
     },
-    "serviceArea": "Global",
+    "serviceArea": ["Kenya", "East Africa", "Global"],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "AI & Brand Management Services",
+      "name": "AI, Platforms & Brand Architecture Services",
       "itemListElement": [
         {
           "@type": "Service",
           "name": "Smart Agents",
-          "description": "AI-powered solutions that streamline your business operations"
+          "description": "Autonomous AI workflow agents that automate operations, triage leads, and sync business systems 24/7"
         },
         {
           "@type": "Service", 
           "name": "Conversational AI",
-          "description": "Intelligent chatbots and virtual assistants for enhanced customer engagement"
+          "description": "Intelligent WhatsApp, web, and voice assistants engineered for lead qualification and instant support"
         },
         {
           "@type": "Service",
           "name": "Brand Management", 
-          "description": "Comprehensive brand strategy and digital presence optimization"
+          "description": "Executive brand positioning, digital PR, and multi-channel authority systems"
         },
         {
           "@type": "Service",
-          "name": "AI Consulting",
-          "description": "Expert guidance on implementing AI solutions for your business"
+          "name": "AI Consulting & Discovery Sprints",
+          "description": "2-week AI readiness audits, ROI architecture blueprints, and EU AI Act / Kenya DPA governance advisory"
         },
         {
           "@type": "Service",
-          "name": "Web Development",
-          "description": "Custom web solutions built with cutting-edge technology"
+          "name": "Web & Application Development",
+          "description": "High-conversion B2B web platforms, custom client portals, and progressive web applications"
+        },
+        {
+          "@type": "Service",
+          "name": "Proprietary Platforms & JURE POS",
+          "description": "Turnkey multi-branch point-of-sale (JURE POS), enterprise operational portals, and governed AI platforms"
         }
       ]
     }
@@ -75,6 +100,7 @@ const Index = () => {
       />
       <HeroSection />
       <ServicesGrid />
+      <PortfolioSection />
       <CTASection />
     </main>
   );

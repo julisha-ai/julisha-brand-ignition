@@ -13,7 +13,26 @@ export default function AIEthics() {
         <div className="container mx-auto px-4 py-16 max-w-4xl">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-[#FFD700]">AI Use & Ethics Policy</h1>
           <p className="text-gray-400 mb-2">Effective Date: 01 January 2026</p>
-          <p className="text-gray-400 mb-8">Last Updated: 01 January 2026</p>
+          <p className="text-gray-400 mb-6">Last Updated: 01 January 2026</p>
+
+          <div className="glass-card-dark p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#FFD700]/30">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-wider text-[#FFD700] mb-1">
+                Live Platform · AI Intelligence Engine
+              </div>
+              <p className="text-sm text-slate-200">
+                Explore interactive governance scoring, AI literacy frameworks, and strategic risk auditing on our live AI Governance Ladder.
+              </p>
+            </div>
+            <a
+              href="https://governance.julishasolutions.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-glass-gold px-5 py-2.5 text-sm whitespace-nowrap text-center min-h-[42px] inline-flex items-center justify-center"
+            >
+              Launch AI Governance Ladder ↗
+            </a>
+          </div>
           
           <div className="space-y-10 text-gray-300">
             {/* Section 1 */}
@@ -196,11 +215,29 @@ export default function AIEthics() {
               <p className="mb-4">
                 Suspected misuse, bias, security incidents, or ethical concerns should be reported to:
               </p>
-              <div className="bg-gray-900 p-4 rounded-lg mb-4">
+              <div className="bg-gray-900 p-4 rounded-lg mb-4 space-y-1.5">
                 <p>
-                  <span className="text-gray-400">Email: </span>
-                  <a href="mailto:julishaaisolutions@gmail.com" className="text-[#FFD700] hover:text-[#FFE44D]">
-                    julishaaisolutions@gmail.com
+                  <span className="text-gray-400">Privacy &amp; Legal Inquiries: </span>
+                  <a href="mailto:julishasolutions@gmail.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    julishasolutions@gmail.com
+                  </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">General Inquiries: </span>
+                  <a href="mailto:info@julishasolutions.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    info@julishasolutions.com
+                  </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">Business &amp; Partnership Inquiries: </span>
+                  <a href="mailto:marketing@julishasolutions.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    marketing@julishasolutions.com
+                  </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">Phone: </span>
+                  <a href="tel:+254797886393" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    +254 (797) 886-393
                   </a>
                 </p>
               </div>

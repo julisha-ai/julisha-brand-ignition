@@ -87,19 +87,19 @@ const NewsletterSignup = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className={`flex gap-2 ${className}`}>
+    <form onSubmit={handleSubmit} className={`flex flex-col sm:flex-row gap-2 ${className}`}>
       <Input
         type="email"
         placeholder={placeholder}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="flex-1 bg-white text-black border-gray-300 placeholder:text-gray-500"
+        className="flex-1 bg-white text-black border-gray-300 placeholder:text-gray-500 min-h-[44px]"
         disabled={isLoading}
       />
       <Button 
         type="submit" 
         disabled={isLoading}
-        className="bg-primary hover:bg-primary/90 text-primary-foreground"
+        className="bg-[#FFD700] hover:bg-[#FFE44D] text-black font-semibold min-h-[44px]"
       >
         {isLoading ? "..." : buttonText}
       </Button>

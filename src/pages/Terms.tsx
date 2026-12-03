@@ -233,13 +233,32 @@ export default function Terms() {
             <section>
               <h2 className="text-2xl font-semibold text-white mb-4">15. Contact Information</h2>
               <p className="mb-4">For questions regarding these Terms, please contact:</p>
-              <div className="bg-gray-900 p-4 rounded-lg">
-                <p className="font-semibold text-white mb-2">Julisha AI Solutions</p>
+              <div className="bg-gray-900 p-4 rounded-lg space-y-1.5">
+                <p className="font-semibold text-white mb-2">Julisha Solutions</p>
                 <p>
-                  <span className="text-gray-400">Email: </span>
-                  <a href="mailto:julishaaisolutions@gmail.com" className="text-[#FFD700] hover:text-[#FFE44D]">
-                    julishaaisolutions@gmail.com
+                  <span className="text-gray-400">Privacy &amp; Legal Inquiries: </span>
+                  <a href="mailto:julishasolutions@gmail.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    julishasolutions@gmail.com
                   </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">General Inquiries: </span>
+                  <a href="mailto:info@julishasolutions.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    info@julishasolutions.com
+                  </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">Business &amp; Partnership Inquiries: </span>
+                  <a href="mailto:marketing@julishasolutions.com" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    marketing@julishasolutions.com
+                  </a>
+                </p>
+                <p>
+                  <span className="text-gray-400">Phone: </span>
+                  <a href="tel:+254797886393" className="text-[#FFD700] hover:text-[#FFE44D]">
+                    +254 (797) 886-393
+                  </a>
+                  <span className="text-gray-400 text-sm ml-2">(Mon–Fri 8:00 AM – 5:00 PM EAT)</span>
                 </p>
               </div>
             </section>

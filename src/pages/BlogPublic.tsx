@@ -35,21 +35,16 @@ const BlogPublic = () => {
         .order('created_at', { ascending: false });
 
       if (error) {
-        toast({
-          title: "Error",
-          description: "Failed to fetch blog posts",
-          variant: "destructive",
-        });
+        // BUG-05 Remediation: Fail gracefully to empty state without firing a persistent destructive error toast
+        console.warn("Blog posts query unavailable:", error.message);
+        setPosts([]);
         return;
       }
 
       setPosts(data || []);
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred",
-        variant: "destructive",
-      });
+      console.warn("Unexpected blog fetch error:", error);
+      setPosts([]);
     } finally {
       setLoading(false);
     }
@@ -75,10 +70,10 @@ const BlogPublic = () => {
           {/* Header */}
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Julisha Solutions <span className="text-[#FFD700]">Blog</span>
+              Julisha Solutions <span className="text-[#92400E]">Insights</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Insights on AI innovation, brand strategy, and digital transformation
+              Executive briefings on AI systems, governance, and brand architecture
             </p>
           </div>
 
@@ -102,7 +97,7 @@ const BlogPublic = () => {
                       
                       <div className="p-8">
                         <Link to={`/blog/${post.id}`} className="block group">
-                          <h2 className="text-2xl md:text-3xl font-bold text-foreground hover:text-[#FFD700] transition-colors mb-4">
+                          <h2 className="text-2xl md:text-3xl font-bold text-foreground hover:text-[#92400E] transition-colors mb-4">
                             {post.title}
                           </h2>
                         </Link>

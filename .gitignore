@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Netlify local dev & TypeScript caches
+.netlify
+*.tsbuildinfo
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

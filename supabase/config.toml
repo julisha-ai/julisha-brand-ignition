@@ -2,3 +2,6 @@ project_id = "vqkzyzlyrkxatgdqjczz"
 
 [functions.blog-webhook]
 verify_jwt = false
+
+[functions.digital-home-audit-request]
+verify_jwt = false

@@ -1,9 +1,13 @@
-
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/services";
+import { liveProjects } from "@/lib/portfolio";
 import NotFound from "../NotFound";
 import SEO from "@/components/SEO";
+import {
+  IconVerifiedSeal,
+  IconPlatformCore,
+} from "@/components/icons/JulishaIcons";
 
 const ServicePage = () => {
   const { slug } = useParams();
@@ -16,55 +20,92 @@ const ServicePage = () => {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": service.title,
-    "description": service.longDescription || service.description,
-    "provider": {
+    name: service.title,
+    description: service.longDescription || service.description,
+    provider: {
       "@type": "Organization",
-      "name": "Julisha Solutions"
+      name: "Julisha Solutions",
     },
-    "offers": service.pricing ? {
-      "@type": "Offer",
-      "price": service.pricing.starting,
-      "priceCurrency": "USD",
-      "description": service.pricing.description
-    } : undefined
+    offers: service.pricing
+      ? {
+          "@type": "Offer",
+          price: service.pricing.starting,
+          priceCurrency: "USD",
+          description: service.pricing.description,
+        }
+      : undefined,
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-slate-50">
       <SEO
         title={`${service.title} | Julisha Solutions`}
         description={service.longDescription || service.description}
-        keywords={`${service.title}, AI solutions, ${service.features.slice(0,3).join(', ')}`}
+        keywords={`${service.title}, AI solutions, ${service.features.slice(0, 3).join(", ")}`}
         url={`/services/${service.slug}`}
         structuredData={serviceSchema}
       />
-      {/* Hero Section */}
-      <div className="bg-gradient-to-b from-black to-gray-900 text-white pt-16 pb-20">
-        <div className="container mx-auto px-4">
+
+      {/* Glassmorphic Dark Hero Section */}
+      <div className="bg-slate-950 text-white pt-16 pb-20 border-b border-white/10 relative overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(circle at 20% 25%, rgba(255, 215, 0, 0.12) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(29, 78, 216, 0.16) 0%, transparent 50%)",
+          }}
+        />
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="bg-black/30 inline-flex rounded-full p-4 mb-6">
+            <div className="glass-card-dark inline-flex rounded-2xl p-4 mb-6 text-[#FFD700]">
               <service.icon className="w-12 h-12 text-[#FFD700]" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">{service.title}</h1>
-            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">{service.longDescription || service.description}</p>
-            <Button asChild size="lg" className="bg-[#FFD700] hover:bg-[#FFE44D] text-black border-2 border-[#FFD700]">
-              <Link to="/contact">Request Demo</Link>
-            </Button>
+            <p className="text-lg md:text-xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+              {service.longDescription || service.description}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="btn-glass-gold px-8 min-h-[48px]">
+                <Link to="/contact">Book Strategy Call</Link>
+              </Button>
+              <Button asChild size="lg" className="btn-glass-dark px-8 min-h-[48px]">
+                <Link to="/portfolio">Explore 16 Live Case Studies</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Trust Indicators */}
-      <div className="bg-gray-50 py-8">
+      {/* Live Production Ecosystem Strip (Showcases Full Julisha Portfolio) */}
+      <div className="bg-slate-900 border-b border-slate-800 py-8 text-white">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-4 text-sm uppercase tracking-wider text-gray-500">Trusted by leading companies</div>
-          <div className="flex justify-center flex-wrap gap-8 items-center opacity-70">
-            <div className="h-8 w-24 bg-gray-300 rounded"></div>
-            <div className="h-8 w-28 bg-gray-400 rounded"></div>
-            <div className="h-8 w-20 bg-gray-300 rounded"></div>
-            <div className="h-8 w-32 bg-gray-400 rounded"></div>
-            <div className="h-8 w-24 bg-gray-300 rounded"></div>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 max-w-6xl mx-auto mb-5">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#FFD700]">
+              <IconPlatformCore className="w-4 h-4 text-[#FFD700]" />
+              <span>Proven Across 16 Live Julisha Solutions Production Deployments</span>
+            </div>
+            <Link
+              to="/portfolio"
+              className="text-xs font-semibold text-[#FFD700] hover:underline"
+            >
+              View Full Portfolio &amp; 16 Case Studies →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 max-w-6xl mx-auto">
+            {liveProjects.slice(0, 6).map((proj) => (
+              <Link
+                key={proj.id}
+                to="/portfolio"
+                className="px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 hover:border-[#FFD700]/50 transition-colors"
+              >
+                <div className="text-xs font-bold text-[#FFD700] truncate">
+                  {proj.title}
+                </div>
+                <div className="text-[11px] text-slate-300 truncate mt-0.5">
+                  {proj.category}
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -73,14 +114,21 @@ const ServicePage = () => {
         <div className="max-w-4xl mx-auto">
           {/* Features */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">Key Features</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center text-slate-900">
+              Architectural Capabilities
+            </h2>
             <div className="grid md:grid-cols-2 gap-6">
               {service.features.map((feature, index) => (
-                <div key={index} className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex items-start">
-                  <div className="bg-[#FFD700]/10 rounded-full p-2 mr-4 mt-1">
-                    <div className="w-2 h-2 bg-[#FFD700] rounded-full"></div>
+                <div
+                  key={index}
+                  className="glass-card-light p-6 flex items-start gap-3.5"
+                >
+                  <div className="bg-slate-900 text-[#FFD700] rounded-lg p-1.5 shrink-0 mt-0.5">
+                    <IconVerifiedSeal className="w-4 h-4" />
                   </div>
-                  <span className="text-gray-700 flex-1">{feature}</span>
+                  <span className="text-slate-700 flex-1 text-sm md:text-base leading-relaxed">
+                    {feature}
+                  </span>
                 </div>
               ))}
             </div>
@@ -89,17 +137,19 @@ const ServicePage = () => {
           {/* Benefits */}
           {service.benefits && (
             <div className="mb-16">
-              <h2 className="text-3xl font-bold mb-8 text-center">Business Benefits</h2>
-              <div className="bg-gradient-to-r from-[#FFD700]/5 to-[#FFD700]/10 p-8 rounded-lg">
+              <h2 className="text-3xl font-bold mb-8 text-center text-slate-900">
+                Measurable Business Outcomes
+              </h2>
+              <div className="glass-card-light p-8 border-2 border-[#D97706]/30">
                 <div className="grid md:grid-cols-2 gap-6">
                   {service.benefits.map((benefit, index) => (
-                    <div key={index} className="flex items-start">
-                      <div className="bg-[#FFD700] rounded-full p-1 mr-4 mt-2">
-                        <svg className="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
+                    <div key={index} className="flex items-start gap-3">
+                      <div className="bg-slate-900 text-[#FFD700] rounded-full p-1.5 shrink-0 mt-0.5">
+                        <IconVerifiedSeal className="w-4 h-4" />
                       </div>
-                      <span className="text-gray-700 font-medium">{benefit}</span>
+                      <span className="text-slate-800 font-medium text-sm md:text-base">
+                        {benefit}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -110,13 +160,20 @@ const ServicePage = () => {
           {/* Pricing */}
           {service.pricing && (
             <div className="mb-16">
-              <div className="bg-black text-white p-8 rounded-lg text-center">
-                <h2 className="text-2xl font-bold mb-4">Investment</h2>
-                <div className="text-4xl font-bold text-[#FFD700] mb-2">{service.pricing.starting}</div>
-                <p className="text-gray-300 mb-6">{service.pricing.description}</p>
-                <Button asChild size="lg" className="bg-[#FFD700] hover:bg-[#FFE44D] text-black border-2 border-[#FFD700]">
-                  <Link to="/contact">Get Custom Quote</Link>
-                </Button>
+              <div className="bg-slate-950 text-white p-8 md:p-10 rounded-2xl border border-white/15 shadow-2xl text-center">
+                <h2 className="text-2xl font-bold mb-3">Investment Anchor</h2>
+                <div className="text-3xl md:text-4xl font-bold text-[#FFD700] mb-2">
+                  {service.pricing.starting}
+                </div>
+                <p className="text-slate-300 mb-6">{service.pricing.description}</p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button asChild size="lg" className="btn-glass-gold px-8 min-h-[48px]">
+                    <Link to="/pricing">Compare USD &amp; KES Tracks</Link>
+                  </Button>
+                  <Button asChild size="lg" className="btn-glass-dark px-8 min-h-[48px]">
+                    <Link to="/contact">Book Strategy Call</Link>
+                  </Button>
+                </div>
               </div>
             </div>
           )}
@@ -124,25 +181,42 @@ const ServicePage = () => {
           {/* Case Study */}
           {service.caseStudy && (
             <div className="mb-16">
-              <h2 className="text-3xl font-bold mb-8 text-center">Case Study</h2>
-              <div className="bg-gradient-to-r from-gray-50 to-gray-100 p-8 rounded-lg">
-                <h3 className="text-2xl font-bold mb-6 text-center">{service.caseStudy.title}</h3>
+              <h2 className="text-3xl font-bold mb-8 text-center text-slate-900">
+                Deployment Case Study
+              </h2>
+              <div className="glass-card-light p-8">
+                <h3 className="text-2xl font-bold mb-6 text-center text-slate-900">
+                  {service.caseStudy.title}
+                </h3>
                 <div className="grid md:grid-cols-3 gap-8">
                   <div>
-                    <h4 className="font-bold text-red-600 mb-3">Challenge</h4>
-                    <p className="text-gray-700">{service.caseStudy.challenge}</p>
+                    <h4 className="font-bold text-red-700 mb-3 uppercase text-xs font-mono tracking-wider">
+                      Challenge
+                    </h4>
+                    <p className="text-slate-700 text-sm leading-relaxed">
+                      {service.caseStudy.challenge}
+                    </p>
                   </div>
                   <div>
-                    <h4 className="font-bold text-blue-600 mb-3">Solution</h4>
-                    <p className="text-gray-700">{service.caseStudy.solution}</p>
+                    <h4 className="font-bold text-blue-800 mb-3 uppercase text-xs font-mono tracking-wider">
+                      Architecture &amp; Solution
+                    </h4>
+                    <p className="text-slate-700 text-sm leading-relaxed">
+                      {service.caseStudy.solution}
+                    </p>
                   </div>
                   <div>
-                    <h4 className="font-bold text-green-600 mb-3">Results</h4>
+                    <h4 className="font-bold text-emerald-800 mb-3 uppercase text-xs font-mono tracking-wider">
+                      Verified Results
+                    </h4>
                     <ul className="space-y-2">
                       {service.caseStudy.results.map((result, index) => (
-                        <li key={index} className="text-gray-700 flex items-start">
-                          <span className="text-green-600 mr-2">✓</span>
-                          {result}
+                        <li
+                          key={index}
+                          className="text-slate-700 text-sm flex items-start gap-2"
+                        >
+                          <IconVerifiedSeal className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                          <span>{result}</span>
                         </li>
                       ))}
                     </ul>
@@ -154,28 +228,43 @@ const ServicePage = () => {
 
           {/* Testimonial */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold mb-8 text-center">What Our Clients Say</h2>
-            <div className="bg-white p-8 rounded-lg shadow-lg border border-gray-100 max-w-4xl mx-auto">
-              <blockquote className="text-xl text-gray-600 italic mb-6 text-center">
-                "{service.testimonial.quote}"
+            <h2 className="text-3xl font-bold mb-8 text-center text-slate-900">
+              Partner Feedback
+            </h2>
+            <div className="glass-card-light p-8 max-w-4xl mx-auto">
+              <blockquote className="text-xl text-slate-700 italic mb-6 text-center leading-relaxed">
+                &ldquo;{service.testimonial.quote}&rdquo;
               </blockquote>
               <div className="text-center">
-                <div className="font-bold text-gray-900">{service.testimonial.author}</div>
-                <div className="text-gray-500">{service.testimonial.role || ''}</div>
-                <div className="text-[#FFD700] font-medium">{service.testimonial.company}</div>
+                <div className="font-bold text-slate-900">
+                  {service.testimonial.author}
+                </div>
+                <div className="text-slate-600 text-sm">
+                  {service.testimonial.role || ""}
+                </div>
+                <div className="text-[#92400E] font-semibold mt-0.5">
+                  {service.testimonial.company}
+                </div>
               </div>
             </div>
           </div>
 
           {/* Bottom CTA */}
-          <div className="bg-black text-white p-12 rounded-lg text-center">
-            <h2 className="text-2xl font-bold mb-4">Ready to transform your business?</h2>
-            <p className="mb-6 text-gray-300">
-              Join the innovative businesses already leveraging our {service.title} solutions.
+          <div className="bg-slate-950 text-white p-10 md:p-12 rounded-2xl border border-white/15 shadow-2xl text-center">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+              Ready to deploy {service.title}?
+            </h2>
+            <p className="mb-8 text-slate-300 max-w-2xl mx-auto">
+              Start with a 2-week Discovery Sprint, configure a managed retainer, or inspect our 16 live production deployments.
             </p>
-            <Button asChild size="lg" className="bg-[#FFD700] hover:bg-[#FFE44D] text-black border-2 border-[#FFD700]">
-              <Link to="/contact">Request Demo</Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="btn-glass-gold px-8 min-h-[48px]">
+                <Link to="/contact">Book Strategy Call</Link>
+              </Button>
+              <Button asChild size="lg" className="btn-glass-dark px-8 min-h-[48px]">
+                <Link to="/portfolio">Explore 16 Live Case Studies</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </div>
