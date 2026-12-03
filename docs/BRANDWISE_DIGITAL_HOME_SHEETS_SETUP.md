@@ -59,7 +59,7 @@ Browser Form (/brandwise/digital-home-snapshot)
 In **Netlify Dashboard → Site configuration → Environment variables**, add:
 - `APPS_SCRIPT_AUDIT_URL` = `https://script.google.com/macros/s/.../exec`
 - `BRANDWISE_SHEETS_SECRET` = `<exact BRANDWISE_SHARED_SECRET from Step 2>`
-- `SUPABASE_URL` = `https://vqkzyzlyrkxatgdqjczz.supabase.co` *(or your Supabase URL)*
+- `SUPABASE_URL` = `https://<your-project-ref>.supabase.co` *(same URL as `VITE_SUPABASE_URL`)*
 - `SUPABASE_SERVICE_ROLE_KEY` = `<your Supabase service role key>` *(server-only; enables direct write to `digital_home_audit_requests`)*
 
 Trigger a Netlify redeploy so `/api/digital-home-audit` picks up the new variables.
