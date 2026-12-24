@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { services } from "@/lib/services";
 import NewsletterSignup from "./NewsletterSignup";
 import { IconGovernanceShield, IconPlatformCore } from "@/components/icons/JulishaIcons";
+import { FestiveFooterBanner } from "./festive/FestiveFooterBanner";
 
 const footerLinks = [
   {
@@ -149,6 +150,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        
+        <FestiveFooterBanner />
         
         <div className="mt-12 pt-8 border-t border-gray-800">
           <p className="text-gray-400 text-sm text-center">

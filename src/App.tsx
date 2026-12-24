@@ -8,6 +8,7 @@ import { HelmetProvider } from "react-helmet-async";
 import Layout from "./components/Layout";
 import Analytics from "./components/Analytics";
 import RouteLifecycleGuard from "./components/RouteLifecycleGuard";
+import { FestiveThemeProvider } from "./components/festive/FestiveThemeProvider";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -44,40 +45,42 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <RouteLifecycleGuard />
-          <Analytics />
-          <Layout>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/portfolio" element={<Portfolio />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/blog" element={<BlogPublic />} />
-              <Route path="/blog/:id" element={<BlogPost />} />
-              <Route path="/service-recommendations" element={<BrandWise />} />
-              <Route path="/brandwise/digital-home-snapshot" element={<DigitalHomeSnapshot />} />
-              <Route path="/digital-home-audit" element={<DigitalHomeSnapshot />} />
-              
-              <Route path="/services" element={<Services />} />
-              <Route path="/services/:slug" element={<ServicePage />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/password-reset" element={<PasswordReset />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/admin/blog" element={<BlogManagement />} />
-              <Route path="/admin/blog/new" element={<BlogEditor />} />
-              <Route path="/admin/blog/edit/:id" element={<BlogEditor />} />
-              <Route path="/admin/blog/ai-studio" element={<AIContentStudio />} />
-              <Route path="/admin/contacts" element={<ContactManagement />} />
-              <Route path="/admin/newsletter" element={<NewsletterManagement />} />
-              <Route path="/admin/leads" element={<LeadsManagement />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/ai-ethics" element={<AIEthics />} />
-              <Route path="/dpa" element={<DPA />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Layout>
+          <FestiveThemeProvider>
+            <RouteLifecycleGuard />
+            <Analytics />
+            <Layout>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/portfolio" element={<Portfolio />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/blog" element={<BlogPublic />} />
+                <Route path="/blog/:id" element={<BlogPost />} />
+                <Route path="/service-recommendations" element={<BrandWise />} />
+                <Route path="/brandwise/digital-home-snapshot" element={<DigitalHomeSnapshot />} />
+                <Route path="/digital-home-audit" element={<DigitalHomeSnapshot />} />
+                
+                <Route path="/services" element={<Services />} />
+                <Route path="/services/:slug" element={<ServicePage />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/password-reset" element={<PasswordReset />} />
+                <Route path="/admin" element={<Admin />} />
+                <Route path="/admin/blog" element={<BlogManagement />} />
+                <Route path="/admin/blog/new" element={<BlogEditor />} />
+                <Route path="/admin/blog/edit/:id" element={<BlogEditor />} />
+                <Route path="/admin/blog/ai-studio" element={<AIContentStudio />} />
+                <Route path="/admin/contacts" element={<ContactManagement />} />
+                <Route path="/admin/newsletter" element={<NewsletterManagement />} />
+                <Route path="/admin/leads" element={<LeadsManagement />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/ai-ethics" element={<AIEthics />} />
+                <Route path="/dpa" element={<DPA />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Layout>
+          </FestiveThemeProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

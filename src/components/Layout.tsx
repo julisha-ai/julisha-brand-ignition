@@ -3,6 +3,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { ChatWidget } from "./ChatWidget";
 import CookieConsent from "./CookieConsent";
+import { FestiveCelebrationCanvas } from "./festive/FestiveCelebrationCanvas";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <FestiveCelebrationCanvas />
       <ChatWidget />
       <CookieConsent />
     </div>

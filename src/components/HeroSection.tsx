@@ -7,6 +7,8 @@ import {
   IconScopeDial,
   IconAcademicCrest,
 } from "@/components/icons/JulishaIcons";
+import { FestiveHeroBackdrop } from "./festive/FestiveHeroBackdrop";
+import { FestiveHeroPill } from "./festive/FestiveHeroPill";
 
 const HeroSection = () => {
   return (
@@ -33,15 +35,19 @@ const HeroSection = () => {
             "radial-gradient(circle at 50% 35%, rgba(2, 6, 23, 0.55) 0%, rgba(2, 6, 23, 0.85) 85%), linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(2,6,23,0.45) 50%, rgba(2,6,23,0.92) 100%)",
         }}
       />
+      <FestiveHeroBackdrop />
 
       <div className="container mx-auto px-4 py-16 md:py-24 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
           {/* Frosted Glass Executive Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 glass-pill-dark text-[#FFD700] text-xs md:text-sm font-medium mb-8">
-            <IconPlatformCore className="w-4 h-4 text-[#FFD700] shrink-0" />
-            <span className="text-slate-100">
-              AI Systems · Proprietary SaaS Platforms · Strategic Brand Architecture
-            </span>
+          <div className="flex flex-col items-center gap-2.5 mb-8">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 glass-pill-dark text-[#FFD700] text-xs md:text-sm font-medium">
+              <IconPlatformCore className="w-4 h-4 text-[#FFD700] shrink-0" />
+              <span className="text-slate-100">
+                AI Systems · Proprietary SaaS Platforms · Strategic Brand Architecture
+              </span>
+            </div>
+            <FestiveHeroPill />
           </div>
 
           <img

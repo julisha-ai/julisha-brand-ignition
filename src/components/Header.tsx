@@ -25,6 +25,10 @@ import {
   IconAuditRadar,
 } from "@/components/icons/JulishaIcons";
 import { ChevronDown } from "lucide-react";
+import {
+  FestiveHeaderGarland,
+  FestiveLogoAccent,
+} from "./festive/FestiveHeaderGarland";
 
 const primaryLinksBeforeBrandWise = [
   { name: "Live Projects", href: "/portfolio" },
@@ -63,12 +67,13 @@ export default function Header() {
     >
       <div className="container mx-auto px-4 py-3.5">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="relative flex items-center">
             <img
               src="https://res.cloudinary.com/dx6zxdlts/image/upload/v1749648708/julisha-solutions-logo-2_syjxlj.png"
               alt="Julisha Solutions"
               className="h-11 md:h-13"
             />
+            <FestiveLogoAccent />
           </Link>
 
           {/* 5-item Navigation Bar (Services & Platforms + 4 direct routes) */}
@@ -338,6 +343,7 @@ export default function Header() {
           </div>
         )}
       </div>
+      <FestiveHeaderGarland />
     </header>
   );
 }
